@@ -16,6 +16,7 @@ filterButtons.forEach((btn) => {
     });
   });
 });
+
 // Smooth scroll for in-page links
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", function (e) {
