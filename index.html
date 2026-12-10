@@ -26,6 +26,7 @@
     <div class="logo">Grant Flores-DeWilde</div>
     <nav>
       <a href="assets/Grant Flores-DeWilde Resume.pdf" class="nav-contact" target="_blank" rel="noopener">Résumé</a>
+      <a href="#b11" class="nav-contact">B11</a>
       <a href="#skills" class="nav-contact">Skills</a>
       <a href="#contact" class="nav-contact">Contact</a>
     </nav>
@@ -320,6 +321,86 @@
         </div>
 
       </div><!-- /.case-details -->
+    </article>
+  </section>
+
+  <section id="b11" class="section b11-section" aria-labelledby="b11-title">
+    <article class="featured-card b11-card">
+      <header class="featured-header">
+        <h2 id="b11-title">B11 workshop infrastructure</h2>
+        <p class="featured-meta">Penn Electric Racing · Computing, storage &amp; engineering records</p>
+      </header>
+      <p class="featured-lead">Our mechanical workstations in B11 had grown into separate setups. I wanted a teammate
+        to be able to sit down at any of them, open the team’s files, and get back to CAD. That meant getting the
+        shared storage working again, making older graphics cards useful, and recording what I tested for the next person.</p>
+
+      <figure class="b11-map" aria-labelledby="b11-map-title">
+        <figcaption id="b11-map-title">From the CAD bench to the engineering archive</figcaption>
+        <ol class="b11-route">
+          <li>
+            <div class="b11-symbol b11-monitors" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Workstations</h3>
+            <p>Three PCs tested for unattended access. Two received graphics upgrades for CAD.</p>
+          </li>
+          <li>
+            <div class="b11-symbol b11-drives" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Shared storage</h3>
+            <p>I restored access to the team’s network-attached storage (NAS) and checked it from all three PCs.</p>
+          </li>
+          <li>
+            <div class="b11-symbol b11-catalog" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Archive discovery</h3>
+            <p>Two local prototypes use a file catalog to investigate duplicates and find past engineering work.</p>
+          </li>
+        </ol>
+      </figure>
+
+      <div class="b11-evidence">
+        <div class="b11-reading">
+          <strong>85–90 <span>MB/s</span></strong>
+          <span>Measured wired file transfer</span>
+        </div>
+        <p>I copied a file over the gigabit wired connection to see what the existing NAS could deliver.
+          That transfer gave me a baseline for weighing a faster network against local SSD storage for CAD.</p>
+      </div>
+
+      <h3 class="b11-notes-heading">Engineering notes</h3>
+      <details class="b11-note">
+        <summary>Reusing workstation and network hardware</summary>
+        <p>I repurposed the shop’s existing router for the mechanical workstations. On two PCs, I assigned one
+          graphics card to drive the displays and the other to handle OpenGL rendering. That let me use salvaged
+          cards for CAD without replacing the workstations.</p>
+        <p>I also evaluated retired servers, drive bays, controllers, and power supplies for a possible NAS
+          replacement. Reusing a chassis depended on finding compatible parts and a way to back up the data
+          before migrating it.</p>
+      </details>
+      <details class="b11-note">
+        <summary>Recovering files and making the archive searchable</summary>
+        <p>I reviewed loose hard drives and copied engineering files worth keeping onto portable drives.
+          Finding useful material in the larger archive raised two different questions. Which copies have
+          identical contents? How does someone find an old design without knowing its folder name?</p>
+        <div class="b11-tools">
+          <div><h4>Ariadne</h4><p>Inventories files and compares content hashes. Its audit reports identify
+            duplicate candidates for review before anyone makes a cleanup decision.</p></div>
+          <div><h4>Labyrinth</h4><p>Builds a searchable library from the Ariadne catalog. A teammate can
+            look for media or engineering files and trace a result back to its original folder.</p></div>
+        </div>
+        <p>I defined the requirements and tested AI-assisted prototypes. Labyrinth uses a separate local
+          index so I can test discovery without reorganizing the team’s source files.</p>
+      </details>
+      <details class="b11-note">
+        <summary>Handing the system to the next teammate</summary>
+        <p>I built a Notion hub for hardware inventory, session notes, engineering decisions, and weekly
+          reports. The handoff records which machines I checked, what worked, and what still needed a test.
+          I also set up a weekly reporting schedule and proposed a searchable archive for team discussions.</p>
+      </details>
+      <details class="b11-note">
+        <summary>Experiments and proposed upgrades</summary>
+        <p>For broader off-campus access, I investigated VPN connectivity and used a separate game-server
+          experiment to explore name resolution. A team-managed remote storage pilot remained a proposal.
+          On the CAD side, I evaluated a faster network, SSD caching, and product data management
+          as possible next steps. I also explored local AI tools for archive discovery.</p>
+      </details>
     </article>
   </section>
 
