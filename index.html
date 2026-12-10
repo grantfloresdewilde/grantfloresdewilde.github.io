@@ -330,9 +330,19 @@
         <h2 id="b11-title">B11 workshop infrastructure</h2>
         <p class="featured-meta">Penn Electric Racing · Computing, storage &amp; engineering records</p>
       </header>
-      <p class="featured-lead">Our mechanical workstations in B11 had grown into separate setups. I wanted a teammate
-        to be able to sit down at any of them, open the team’s files, and get back to CAD. That meant getting the
-        shared storage working again, making older graphics cards useful, and recording what I tested for the next person.</p>
+      <p class="featured-lead">I restored shared storage for our three CAD workstations in B11. That gave us
+        access to years of Penn Electric Racing files, but finding a previous car’s aero analysis or brake-test
+        footage still depended on knowing where someone had saved it.</p>
+
+      <div class="b11-evidence">
+        <div class="b11-reading">
+          <strong>3.93 <span>TB</span></strong>
+          <span>Engineering archive indexed for Labyrinth</span>
+        </div>
+        <p>In the local Labyrinth prototype, I can search an archive of <strong>774,216 file entries</strong>,
+          browse photos and videos, and follow a result back to its original folder. Ariadne’s December 2026
+          audit measured the indexed archive, including duplicate copies.</p>
+      </div>
 
       <figure class="b11-map" aria-labelledby="b11-map-title">
         <figcaption id="b11-map-title">From the CAD bench to the engineering archive</figcaption>
@@ -350,19 +360,10 @@
           <li>
             <div class="b11-symbol b11-catalog" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3>Archive discovery</h3>
-            <p>Two local prototypes use a file catalog to investigate duplicates and find past engineering work.</p>
+            <p>Ariadne catalogs the files. Labyrinth uses that catalog to search across past cars and subsystems.</p>
           </li>
         </ol>
       </figure>
-
-      <div class="b11-evidence">
-        <div class="b11-reading">
-          <strong>85–90 <span>MB/s</span></strong>
-          <span>Measured wired file transfer</span>
-        </div>
-        <p>I copied a file over the gigabit wired connection to see what the existing NAS could deliver.
-          That transfer gave me a baseline for weighing a faster network against local SSD storage for CAD.</p>
-      </div>
 
       <h3 class="b11-notes-heading">Engineering notes</h3>
       <details class="b11-note">
@@ -382,8 +383,8 @@
         <div class="b11-tools">
           <div><h4>Ariadne</h4><p>Inventories files and compares content hashes. Its audit reports identify
             duplicate candidates for review before anyone makes a cleanup decision.</p></div>
-          <div><h4>Labyrinth</h4><p>Builds a searchable library from the Ariadne catalog. A teammate can
-            look for media or engineering files and trace a result back to its original folder.</p></div>
+          <div><h4>Labyrinth</h4><p>Groups verified copies in search results. I can open a single result and see each
+            folder where that file appears, even when several seasons of backups contain it.</p></div>
         </div>
         <p>I defined the requirements and tested AI-assisted prototypes. Labyrinth uses a separate local
           index so I can test discovery without reorganizing the team’s source files.</p>
