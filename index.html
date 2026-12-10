@@ -10,12 +10,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grant Flores-DeWilde - Engineering Portfolio</title>
-  <link rel="icon" href="images/favicon.svg" type="image/svg,xml" />
+  <link rel="icon" href="favicon4.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
   <meta property="og:title" content="Grant Flores-DeWilde — Engineering Portfolio" />
   <meta property="og:description" content="Mechanical engineering projects with FEA, manufacturing, and robotics." />
 <meta property="og:image" content="images/pack-in-chassis.png" />
 <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="images/pack-in-chassis.png" />
 </head>
 <body>
 
@@ -42,17 +44,20 @@
       <div class="featured-header">
         <h2>High-Voltage Battery Pack &amp; Battery Management Enclosure</h2>
         <p class="featured-meta">
-          Penn Electric Racing (Formula SAE Electric)
+          Penn Electric Racing (Formula SAE Electric) · HV Battery Pack Responsible Engineer
         </p>
       </div>
 
-      <!-- Hero image -->
-      <figure class="fig">
-        <img src="images/pack-in-chassis.png"
-             alt="High-voltage battery pack installed within the steel-tube chassis"
-             class="featured-img" />
-        <figcaption>HV pack integrated within the steel-tube chassis.</figcaption>
-      </figure>
+      <div class="build-comparison">
+        <figure class="fig">
+          <img src="images/pack-in-chassis.png" width="1920" height="1080" alt="CAD rendering of the management enclosure above the cell container in the chassis." />
+          <figcaption>In CAD, the battery management enclosure sits above the cell container, between the chassis tubes.</figcaption>
+        </figure>
+        <figure class="fig">
+          <a href="images/per/container-in-chassis.jpg"><img src="images/per/container-in-chassis.jpg" width="768" height="1024" loading="eager" alt="Covered aluminum container between the lower tubes of the bare steel chassis." /></a>
+          <figcaption>Chassis fit check with the welded battery container and its cover in place.</figcaption>
+        </figure>
+      </div>
 
       <!-- Key metrics -->
       <div class="stats">
@@ -72,11 +77,11 @@
 
       <!-- Short lead (always visible) -->
       <p class="featured-lead">
-        A mechanically integrated HV battery system designed for a new four-wheel-drive
-        electric race car: welded 6061-T6 containment, mass-optimized chassis mounting,
-        and a larger serviceable enclosure for battery management hardware. I own the
-        mechanical containment geometry, packaging, and enclosure interfaces; the cell
-        substacks and electronic boards were developed by other team members.
+        I led the mechanical design and manufacturing of the high-voltage battery pack for
+        Penn Electric Racing’s four-wheel-drive car. I designed the welded aluminum container,
+        its chassis mounts, and the enclosure for the battery management hardware. My teammates
+        designed the cell substacks and circuit boards. We checked the container in the chassis
+        and used a second enclosure print to check how the boards and cables fit together.
       </p>
 
       <!-- Expand/collapse button -->
@@ -91,14 +96,11 @@
         <div class="sub-block">
           <h3>System architecture &amp; ownership</h3>
           <p>
-            I designed the welded aluminum tractive battery container that protects and
-            surrounds the cell substacks, as well as the separate battery management
-            enclosure. Scope also includes the arrangement of its COTS hardware and the mechanical
-            mounting and connector interfaces. Coordinated with cell substack designer, and
-            the electrical PCB designers. The redesign supports the vehicle's
-            transition from rear-wheel drive to four-wheel drive while balancing Formula SAE
-            requirements, mass, thermal constraints, waterproofing, chassis clearance, and
-            serviceability.
+            Moving from rear-wheel drive to four-wheel drive meant packaging a larger, heavier
+            battery in the chassis. I worked with the substack designer on the layout inside the
+            lower container and with the electrical team on the enclosure above it. The lower
+            container bolts to the chassis. The upper enclosure houses the connectors, boards, and other
+            battery management hardware.
           </p>
           <figure class="fig">
             <img src="images/pack-assembly.png"
@@ -119,6 +121,7 @@
             waterjet-cut, bent, and welded to the chassis; the container bolts into these tabs
             for removal and installation.
           </p>
+          <div class="table-scroll" role="region" aria-label="Mounting tab comparison" tabindex="0">
           <table class="data-table">
             <thead>
               <tr>
@@ -132,6 +135,7 @@
               <tr><td>Total (4)</td><td>462.00 g</td><td>175.31 g</td><td>62.1% (286.69 g)</td><td>Min: 1.072</td></tr>
             </tbody>
           </table>
+          </div>
           <p class="caveat">
             Safety factors are FEA predictions for the modeled load cases using the updated
             CAD substack mass estimate (with the more conservative SES mass estimate: 1.035
@@ -142,6 +146,51 @@
                  alt="Main tractive battery container showing internal arrangement and mounting interfaces" />
             <figcaption>Main tractive battery container.</figcaption>
           </figure>
+        </div>
+
+        <div class="sub-block">
+          <h3>Welding the battery container</h3>
+          <p>
+            The sheet-metal walls and dividers had to line up on the bench so the substacks
+            would sit in the bays I had laid out in CAD. We held the dividers in a fixture
+            during fit-up. Once the container was welded, we put the cover on and checked
+            how the mounting tabs sat against the chassis rails.
+          </p>
+          <div class="build-photos">
+            <figure class="fig">
+              <a href="images/per/divider-fixture.jpg"><img src="images/per/divider-fixture.jpg" width="768" height="1024" loading="lazy" alt="Two straps run across a fixture holding parallel sheet-metal dividers." /></a>
+              <figcaption>The fixture holds the dividers in position during fit-up.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/bottom-panel-welds.jpg"><img src="images/per/bottom-panel-welds.jpg" width="768" height="1024" loading="lazy" alt="Bottom panel facing up on the welding table, with welds along the divider lines." /></a>
+              <figcaption>Turning the container over exposes the joints between the bottom panel and the internal dividers.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/welded-container.jpg"><img src="images/per/welded-container.jpg" width="768" height="1024" loading="lazy" alt="Open aluminum container with eight bays, weld beads on the wall, and two mounting tabs in view." /></a>
+              <figcaption>The welded walls and dividers form eight bays for the cell substacks.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/container-mounts.jpg"><img src="images/per/container-mounts.jpg" width="768" height="1024" loading="lazy" alt="Close view of the covered box beside chassis tubes, with two lower mounting tabs visible." /></a>
+              <figcaption>A closer view shows the mounting tabs alongside the lower chassis rails.</figcaption>
+            </figure>
+          </div>
+          <details class="build-extras">
+            <summary>More shop photos</summary>
+            <div class="build-photos build-three">
+            <figure class="fig">
+              <a href="images/per/container-clamped.jpg"><img src="images/per/container-clamped.jpg" width="768" height="1024" loading="lazy" alt="Bar clamps span the walls of the open aluminum container on a workbench." /></a>
+              <figcaption>The container on the bench with clamps across its side walls.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/drilling-stock.jpg"><img src="images/per/drilling-stock.jpg" width="768" height="1024" loading="lazy" alt="A long metal strip held in a mill vise beneath a drill bit." /></a>
+              <figcaption>Drilling a line of holes in the metal stock.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/drilled-angles.jpg"><img src="images/per/drilled-angles.jpg" width="768" height="1024" loading="lazy" alt="Four lengths of metal angle laid side by side, each with a row of holes." /></a>
+              <figcaption>The drilled pieces laid out together after machining.</figcaption>
+            </figure>
+          </div>
+          </details>
         </div>
 
         <!-- Packaging + thermal -->
@@ -167,25 +216,37 @@
 
         <!-- Enclosure -->
         <div class="sub-block">
-          <h3>Battery management enclosure: integration &amp; serviceability</h3>
+          <h3>Battery management enclosure fit checks</h3>
           <p>
-            I designed the enclosure around the electrical team's boards and COTS devices,
-            determining their locations and the interfaces needed to mount and connect them
-            while balancing connector access, fastener reach, installation clearances, and
-            chassis-tube avoidance. The redesigned internal cavity grew from ≈7.95 L to
-            15.00 L (an 88.7% increase, CAD internal-volume measurement). I produced a
-            full-scale PLA fit-check print to verify COTS fit, bolt accessibility, and cutout
-            sizing ahead of the intended ULTEM production.
+            I laid out the connectors, fasteners, and electrical hardware around the team’s
+            circuit boards. The redesign increased the internal volume from about 7.95 L to
+            15.00 L in CAD, giving us more room for cables and better access to the hardware.
+            I used a full-scale PLA print to check the cutouts and fastener access.
           </p>
-          <p class="caveat">
-            The enclosure is designed for additive manufacturing in ULTEM. The PLA fit check verifies
-            geometry and material is not representative of final parts.
+          <p>
+            The second test print let us check the layout with the physical connectors and
+            hardware in place. The electrical team then installed its boards to check their fit
+            and see where the cables could run around the internal divider.
           </p>
           <figure class="fig">
             <img src="images/management-enclosure.png"
                  alt="Battery management enclosure with installed COTS connectors and internal components" />
-            <figcaption>Battery management enclosure with COTS connectors and internal components.</figcaption>
+            <figcaption>CAD layout of the management enclosure, showing the connector faces and internal divider.</figcaption>
           </figure>
+          <div class="build-photos enclosure-photos">
+            <figure class="fig">
+              <a href="images/per/enclosure-second-print.jpg"><img src="images/per/enclosure-second-print.jpg" width="768" height="1024" loading="lazy" alt="Empty white enclosure print with mounting features in its base and cutouts in the side wall." /></a>
+              <figcaption>The empty second print shows the mounting points and connector cutouts.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/enclosure-hardware-fit.jpg"><img src="images/per/enclosure-hardware-fit.jpg" width="768" height="1024" loading="lazy" alt="Open white enclosure with orange connectors and electrical hardware mounted inside." /></a>
+              <figcaption>With the connectors and hardware fitted, the space for the boards and cables is visible.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="images/per/enclosure-board-fit.jpg"><img src="images/per/enclosure-board-fit.jpg" width="1024" height="768" loading="lazy" alt="Overhead view of circuit boards along one wall, an internal divider, and cables routed through the printed enclosure." /></a>
+              <figcaption>The electrical team installed its boards to check fit and trace cable routes around the divider.</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Timeline -->
@@ -224,12 +285,20 @@
                    fastener reach, and cutout sizing.</p>
               </div>
             </li>
-            <li class="timeline-item active">
+            <li class="timeline-item done">
               <span class="timeline-dot"></span>
               <div class="timeline-content">
-                <h4>Container welding &amp; procurement <span class="tl-tag">In progress (Oct 2026)</span></h4>
-                <p>Container entering welding; busbars, grounding strips, and Garolite
-                   insulating dividers ordered.</p>
+                <h4>Container welding &amp; chassis fit check</h4>
+                <p>The team welded the sheet-metal container and positioned it in the chassis
+                   with the cover and mounting tabs in place.</p>
+              </div>
+            </li>
+            <li class="timeline-item done">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <h4>Second enclosure print &amp; board fit check</h4>
+                <p>The electrical team installed its boards in the printed enclosure to check
+                   component fit and cable routing.</p>
               </div>
             </li>
             <li class="timeline-item future">
