@@ -343,3 +343,27 @@ section[id] {
   .gallery-grid { grid-template-columns: 1fr; }  /* single column on phones */
   .gallery-grid img { height: 200px; }
 }
+
+/* Battery project photographs */
+.build-comparison, .build-photos {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  margin: 1.25rem 0;
+}
+.build-comparison { grid-template-columns: minmax(0, 2.37fr) minmax(0, 1fr); }
+.build-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.enclosure-photos { grid-template-columns: minmax(0, 9fr) minmax(0, 9fr) minmax(0, 16fr); }
+.build-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.build-comparison .fig, .build-photos .fig { margin: 0; }
+.build-comparison img, .build-photos img { height: auto; }
+.build-photos figcaption, .build-comparison figcaption { text-align: left; }
+.build-comparison a, .build-photos a { display: block; }
+.build-extras summary { color: var(--accent); cursor: pointer; width: fit-content; }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 650px) {
+  .build-comparison, .build-photos { grid-template-columns: minmax(0, 1fr); }
+  .section { padding-left: 1rem; padding-right: 1rem; }
+  .featured-card { padding: 1rem; }
+  .navbar { flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.75rem 1rem; }
+}
