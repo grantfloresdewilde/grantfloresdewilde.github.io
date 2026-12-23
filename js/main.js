@@ -196,9 +196,12 @@
   const batteryMedia = new Map();
   for (const link of links) {
     const src = link.getAttribute('href');
-    const alt = one('img',link).alt;
+    const image = one('img',link);
+    const { alt } = image;
+    const width = Number(image.getAttribute('width'));
+    const height = Number(image.getAttribute('height'));
     const caption = link.dataset.caption || one('figcaption',link.parentElement)?.textContent.trim() || alt;
-    if (!batteryMedia.has(src)) batteryMedia.set(src, {src,alt,caption});
+    if (!batteryMedia.has(src)) batteryMedia.set(src, {src, alt, caption, width, height});
   }
   const ordered = ['pack-in-chassis.png','pack-assembly.png','primary-container.png','exploded-view.png',
     'per/divider-fixture.jpg','per/container-clamped.jpg','per/bottom-panel-welds.jpg',
@@ -210,12 +213,13 @@
     .filter(src => batteryMedia.has(src)).map(src => batteryMedia.get(src));
   for (const link of links) {
     const index = battery.findIndex(item => item.src === link.getAttribute('href'));
-    enhance(link, () => showGallery(link, 'High-voltage battery pack', battery, index));
+    enhance(link, () => showMosaic(link, 'High-voltage battery pack', battery, index));
   }
   const mosaic = one('#project-gallery');
+  const viewport = one('.gallery-scroll', mosaic);
   const grid = one('.gallery-grid', mosaic);
   let cardLink;
-  function showMosaic(link, name, media) {
+  function showMosaic(link, name, media, startIndex = 0) {
     cardLink = link;
     one('#project-gallery-title').textContent = name;
     grid.replaceChildren();
@@ -237,7 +241,11 @@
         zoom.setAttribute('aria-label','Enlarge photo. ' + item.caption);
         zoom.setAttribute('aria-haspopup','dialog');
         const img = document.createElement('img');
-        img.loading = 'lazy';
+        if (item.width && item.height) {
+          img.width = item.width;
+          img.height = item.height;
+          img.loading = 'lazy';
+        }
         img.src = item.src;
         img.alt = item.alt || item.caption;
         zoom.append(img);
@@ -249,7 +257,13 @@
       }
     }
     mosaic.showModal();
-    grid.scrollTop = 0;
+    viewport.scrollTop = 0;
+    if (startIndex > 0) {
+      // Keep the selected case study photo in view without scrolling the page.
+      const selected = grid.children[startIndex].getBoundingClientRect();
+      const bounds = viewport.getBoundingClientRect();
+      viewport.scrollTop = selected.top - bounds.top - (bounds.height - selected.height) / 2;
+    }
   }
   one('.gallery-close',mosaic).addEventListener('click', () => mosaic.close());
   mosaic.addEventListener('click', e => { if (e.target === mosaic) mosaic.close(); });

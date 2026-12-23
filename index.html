@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://grantfloresdewilde.github.io/images/pack-in-chassis.png">
   <link rel="icon" href="favicon4.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=5">
-  <script defer src="js/main.js?v=5"></script>
+  <link rel="stylesheet" href="css/styles.css?v=6">
+  <script defer src="js/main.js?v=6"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbol-set" aria-hidden="true">
@@ -231,9 +231,20 @@
         <div class="sub-block assembly">
           <h4>Assembly in the ULTEM enclosure</h4>
           <p>After the PLA fit checks, I started assembling the hardware in the new ULTEM print. I’ve installed the enclosure connectors, mounted the boards alongside the divider and started routing the wiring.</p>
-          <figure class="fig"><a data-group="battery" href="images/per/ultem-assembly.jpg"><img src="images/per/ultem-assembly.jpg" width="768" height="1024" loading="lazy" alt="Open black ULTEM enclosure with circuit boards, copper busbars and orange connectors installed."></a>
-            <figcaption>Components installed in the ULTEM enclosure during assembly.</figcaption>
-          </figure>
+          <div class="assembly-photos">
+            <figure class="fig">
+              <a data-group="battery" href="images/per/ultem-assembly.jpg">
+                <img src="images/per/ultem-assembly.jpg" width="768" height="1024" loading="lazy" alt="Open black ULTEM enclosure with circuit boards, copper busbars and orange connectors installed.">
+              </a>
+              <figcaption>The divider separates the circuit boards from the switching hardware.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a data-group="battery" href="images/per/ultem-interior.jpg">
+                <img src="images/per/ultem-interior.jpg" width="2000" height="1885" loading="lazy" alt="Close view of the contactors, copper busbars, wiring and boards in the ULTEM enclosure.">
+              </a>
+              <figcaption>View from the connector side during wiring.</figcaption>
+            </figure>
+          </div>
 
         </div>
 
@@ -398,10 +409,10 @@
           <ul class="tags"><li>Fabrication</li><li>DFM</li></ul>
         </div>
       </article>
-      <article class="project" data-category="research">
+      <article class="project" data-category="research" data-gallery="images/vtt-electrical-test.jpg">
         <a class="cover" href="images/vtt-docking.jpg" aria-label="View Robotic truss docking gallery">
           <img loading="lazy" src="images/vtt-docking.jpg" alt="CAD model of the docking mechanism with a curved rack and pinion">
-
+          <span class="count">2 images</span>
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
@@ -508,9 +519,11 @@
   <div class="gallery-box">
     <div class="gallery-header">
       <h2 id="project-gallery-title">Project photos</h2>
-      <button class="circle gallery-close" aria-label="Close project gallery" autofocus><svg class="ico close" aria-hidden="true"><use href="#close"></use></svg></button>
+      <button class="circle gallery-close" aria-label="Close project gallery"><svg class="ico close" aria-hidden="true"><use href="#close"></use></svg></button>
     </div>
-    <div class="gallery-grid" tabindex="0" role="region" aria-label="Project photos and videos"></div>
+    <div class="gallery-scroll" tabindex="0" role="region" aria-label="Project photos and videos" autofocus>
+      <div class="gallery-grid"></div>
+    </div>
   </div>
 </dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
