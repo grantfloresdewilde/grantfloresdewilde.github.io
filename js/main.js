@@ -54,6 +54,7 @@
     target.scrollIntoView({block:show ? 'start' : 'center'});
   }
   toggleCase(location.hash === '#case-details');
+  if (location.hash === '#b11') one('.infra-details').open = true;
   caseButton.addEventListener('click', () => toggleCase(details.hidden, true));
   closeCase.addEventListener('click', () => toggleCase(false, true));
 
@@ -83,28 +84,11 @@
     if (['#b11', '#battery', '#case-details'].includes(location.hash)) {
       filter('all');
       if (location.hash === '#case-details') toggleCase(true);
+      if (location.hash === '#b11') one('.infra-details').open = true;
       document.getElementById(location.hash.slice(1)).scrollIntoView();
     }
   });
 
-  const slides = [
-    {src:'images/pack-in-chassis.png', caption:'Battery pack in CAD', alt:one('#hero-img').alt},
-    {src:'images/per/welded-container.jpg', caption:'Welded container', alt:'Eight aluminum bays for the cell substacks on the welding table'},
-    {src:'images/per/container-in-chassis.jpg', caption:'Chassis fit check', alt:'The covered battery container in the steel race car frame'}
-  ];
-  let slide = 0;
-  const hero = one('.showcase');
-  const frame = one('.hero-frame');
-  const heroImage = one('#hero-img');
-  function slideBy(step) {
-    slide = (slide + step + slides.length) % slides.length;
-    const item = slides[slide];
-    heroImage.src = item.src;
-    heroImage.alt = item.alt;
-    frame.href = item.src;
-    one('#slide-no').textContent = pad(slide+1) + ' / 03   ·   Penn Electric Racing';
-    one('#slide-title').textContent = item.caption;
-  }
   function controls(root, change) {
     one('.prev', root).addEventListener('click', () => change(-1));
     one('.next', root).addEventListener('click', () => change(1));
@@ -132,10 +116,6 @@
       }
     }, {passive:false});
   }
-  one('.controls', hero).hidden = false;
-  controls(hero, slideBy);
-  swipe(frame, slideBy);
-
   const dialog = one('#gallery');
   if (typeof dialog.showModal !== 'function') return;
   const stage = one('#stage');
@@ -151,7 +131,8 @@
     'actuator-fixture-5.jpg':'Control electronics for the test fixture.',
     'stirling-engine-1.mp4':'The assembled Stirling engine running.',
     'stirling-engine-3.jpg':'Machining components at the mill.',
-    'charge-box.jpg':'Charge box with the cover off.',
+    'jig-1.jpg':'MDF fixture locating the mounting tabs on the tubular chassis.',
+    'vtt-electrical-test.jpg':'Electrical bench test with the controller, leads and geared motor.',
     'charge-cart-1.jpg':'The charge cart with the lid installed.',
     'charge-cart-2.jpg':'Charge cart wiring and connectors.',
     'jig-2.jpg':'Mounting tab fixture and spacers.',
@@ -209,7 +190,6 @@
     emptyStage();
     if (opener) opener.focus({preventScroll:true});
   });
-  enhance(frame, () => showGallery(frame, 'Battery pack build', slides, slide));
 
   // Share a single gallery across the summary and full case. Keep each asset once.
   const links = all('[data-group="battery"]');
@@ -220,7 +200,7 @@
     const caption = link.dataset.caption || one('figcaption',link.parentElement)?.textContent.trim() || alt;
     if (!batteryMedia.has(src)) batteryMedia.set(src, {src,alt,caption});
   }
-  const ordered = ['pack-assembly.png','primary-container.png','exploded-view.png',
+  const ordered = ['pack-in-chassis.png','pack-assembly.png','primary-container.png','exploded-view.png',
     'per/divider-fixture.jpg','per/container-clamped.jpg','per/bottom-panel-welds.jpg',
     'per/welded-container.jpg','per/container-in-chassis.jpg','per/container-mounts.jpg',
     'per/drilling-stock.jpg','per/drilled-angles.jpg','management-enclosure.png',
@@ -232,6 +212,52 @@
     const index = battery.findIndex(item => item.src === link.getAttribute('href'));
     enhance(link, () => showGallery(link, 'High-voltage battery pack', battery, index));
   }
+  const mosaic = one('#project-gallery');
+  const grid = one('.gallery-grid', mosaic);
+  let cardLink;
+  function showMosaic(link, name, media) {
+    cardLink = link;
+    one('#project-gallery-title').textContent = name;
+    grid.replaceChildren();
+    for (const [index,item] of media.entries()) {
+      if (item.src.endsWith('.mp4')) {
+        const video = document.createElement('video');
+        video.src = item.src;
+        video.controls = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        video.setAttribute('aria-label',item.caption);
+        grid.append(video);
+      } else {
+        const zoom = document.createElement('button');
+        zoom.type = 'button';
+        zoom.setAttribute('aria-label','Enlarge photo. ' + item.caption);
+        zoom.setAttribute('aria-haspopup','dialog');
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = item.src;
+        img.alt = item.alt || item.caption;
+        zoom.append(img);
+        zoom.addEventListener('click', () => {
+          for (const clip of all('video',grid)) clip.pause();
+          showGallery(zoom, name, media, index);
+        });
+        grid.append(zoom);
+      }
+    }
+    mosaic.showModal();
+    grid.scrollTop = 0;
+  }
+  one('.gallery-close',mosaic).addEventListener('click', () => mosaic.close());
+  mosaic.addEventListener('click', e => { if (e.target === mosaic) mosaic.close(); });
+  mosaic.addEventListener('close', () => {
+    for (const clip of all('video',grid)) clip.pause();
+    grid.replaceChildren();
+    if (cardLink) cardLink.focus({preventScroll:true});
+  });
   for (const card of all('.project')) {
     const link = one('.cover',card);
     const media = [{src:link.getAttribute('href'),caption:one('img',link).alt}];
@@ -240,6 +266,14 @@
         media.push({src,caption:descriptions[src.split('/').pop()] || one('h3',card).textContent});
       }
     }
-    enhance(link, () => showGallery(link, one('h3',card).textContent, media, 0));
+    const name = one('h3', card).textContent;
+    const open = () => media.length > 1 ? showMosaic(link, name, media) : showGallery(link, name, media, 0);
+    enhance(link, open);
+    card.classList.add('has-gallery');
+    card.addEventListener('click', e => {
+      if (link.contains(e.target) || e.button !== 0 || e.metaKey || e.altKey || e.shiftKey || e.ctrlKey) return;
+      if (!window.getSelection()?.isCollapsed) return;
+      open();
+    });
   }
 })();

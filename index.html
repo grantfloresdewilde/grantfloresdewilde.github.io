@@ -20,14 +20,13 @@
   <meta name="twitter:image" content="https://grantfloresdewilde.github.io/images/pack-in-chassis.png">
   <link rel="icon" href="favicon4.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <script defer src="js/main.js?v=4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script defer src="js/main.js?v=5"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbol-set" aria-hidden="true">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M6 9l6 6 6-6M4 15v5h16v-5"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
@@ -47,63 +46,37 @@
   </div>
 </header>
 <main>
-  <section class="wrap hero" id="about" aria-labelledby="intro-title">
-    <div class="intro">
-      <p class="kicker">University of Pennsylvania</p>
-      <h1 id="intro-title">Mechanical design<br><span>&amp; robotics.</span></h1>
-      <p class="lead">I’m Grant Flores-DeWilde. I design battery systems for Penn Electric Racing and build test fixtures for modular robots at ModLab.</p>
-      <div class="actions">
-        <a class="pill primary" href="#projects">Explore work <svg aria-hidden="true" class="ico down"><use href="#arrow"></use></svg></a>
-        <a class="pill outline" href="assets/Grant_Flores-DeWilde_Engineering_Portfolio.pdf" download>Portfolio PDF <svg aria-hidden="true" class="ico download"><use href="#download"></use></svg></a>
-      </div>
-    </div>
-    <figure class="showcase" aria-label="Battery pack design and build">
-      <a class="hero-frame" href="images/pack-in-chassis.png" aria-label="Enlarge battery pack images">
-        <img id="hero-img" src="images/pack-in-chassis.png" width="1920" height="1080" fetchpriority="high"
-          alt="CAD model of the high-voltage battery pack between the chassis tubes">
-        <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
-      </a>
-      <figcaption>
-        <div aria-live="polite" aria-atomic="true">
-          <span class="micro" id="slide-no">01 / 03 &#160; · &#160; Penn Electric Racing</span>
-          <strong id="slide-title">Battery pack in CAD</strong>
-        </div>
-        <div class="controls" hidden>
-          <button class="circle prev" aria-label="Previous build stage"><svg aria-hidden="true" class="ico arrow"><use href="#arrow"></use></svg></button>
-          <button class="circle next" aria-label="Next build stage"><svg aria-hidden="true" class="ico arrow"><use href="#arrow"></use></svg></button>
-        </div>
-      </figcaption>
-    </figure>
-  </section>
   <div class="wrap work" id="projects">
     <div class="section-heading">
-      <h2>Selected work</h2>
+      <h1>Projects</h1>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
-        <button data-filter="all" aria-pressed="true">All work</button>
-        <button data-filter="fsae" aria-pressed="false">Penn Electric Racing</button>
+        <button data-filter="all" aria-pressed="true">All<span class="wide-label"> work</span></button>
+        <button data-filter="fsae" aria-pressed="false"><span class="wide-label">Penn Electric </span>Racing</button>
         <button data-filter="research" aria-pressed="false">Robotics</button>
-        <button data-filter="design" aria-pressed="false">Design &amp; testing</button>
+        <button data-filter="design" aria-pressed="false">Design<span class="wide-label"> &amp; testing</span></button>
       </div>
       <span id="result-count" class="sr" aria-live="polite"></span>
     </div>
     <article class="battery" data-category="fsae" id="battery" aria-labelledby="battery-title">
       <div class="battery-main">
         <div class="mosaic">
-          <a href="images/exploded-view.png" data-group="battery" data-caption="Cell substacks above the aluminum container. A teammate designed the substacks.">
-            <img src="images/exploded-view.png" width="1920" height="1080" alt="Exploded CAD view of the substacks and the lower container">
+          <a href="images/pack-in-chassis.png" data-group="battery" data-caption="The management enclosure sits above the cell container between the chassis tubes.">
+            <img src="images/pack-in-chassis.png" width="1920" height="1080" fetchpriority="high" alt="CAD model of the high-voltage pack in the tubular chassis">
+            <div class="feature-title">
+              <p class="micro">Penn Electric Racing · Formula SAE</p>
+              <h2 id="battery-title">High-voltage battery pack</h2>
+            </div>
           </a>
-          <a href="images/per/container-in-chassis.jpg" data-group="battery" data-caption="The covered container during a chassis fit check.">
-            <img src="images/per/container-in-chassis.jpg" width="768" height="1024" loading="lazy" alt="The welded battery container inside the bare steel chassis">
+          <a href="images/per/container-in-chassis.jpg" data-group="battery" data-caption="Chassis fit check before the container went out for anodizing.">
+            <img src="images/per/container-in-chassis.jpg" width="768" height="1024" alt="The covered battery container in the chassis">
           </a>
-          <a href="images/per/enclosure-board-fit.jpg" data-group="battery" data-caption="The electrical team installed its boards in the second enclosure print to check cable routes.">
-            <img src="images/per/enclosure-board-fit.jpg" width="1024" height="768" loading="lazy" alt="Circuit boards and wiring in the printed upper enclosure">
-          </a>
+          <a href="images/per/welded-container.jpg" data-group="battery" data-caption="The welded container has eight bays for the cell substacks."><img src="images/per/welded-container.jpg" width="768" height="1024" alt="Open aluminum battery container on the welding table"></a>
         </div>
         <div class="battery-text">
-          <p class="kicker">Penn Electric Racing <span>/</span> Formula SAE</p>
-          <h3 id="battery-title">High-voltage battery pack</h3>
-          <p class="role">HV Battery Pack Responsible Engineer</p>
-          <p>I led mechanical design and manufacturing for our four-wheel-drive car’s battery pack. I designed the welded aluminum container, its chassis mounts and the enclosure for the battery management hardware.</p>
+          <div class="build-summary">
+            <strong>HV Battery Pack Responsible Engineer</strong>
+            <p>ULTEM assembly underway · Anodizing pending</p>
+          </div>
           <dl class="metrics">
             <div><dt>Mounting tab mass</dt><dd>−62.1%</dd></div>
             <div><dt>Enclosure volume</dt><dd>+88.7%</dd></div>
@@ -116,12 +89,7 @@
         <!-- System & ownership -->
         <div class="sub-block">
           <h4>Packaging a larger battery</h4>
-          <p>
-            Moving from rear-wheel drive to four-wheel drive meant packaging a larger, heavier
-            battery in the chassis. I worked with the substack designer on the layout inside the
-            lower container and with the electrical team on the enclosure above it. My teammates designed the cell substacks and circuit boards. The lower container bolts to the chassis. The upper enclosure houses the connectors, boards, and other
-            battery management hardware.
-          </p>
+          <p>Moving to four-wheel drive meant fitting a larger, heavier battery between the chassis tubes. I led mechanical design and manufacturing for the pack. I designed the welded aluminum container, its chassis mounts and the upper enclosure around the cell substacks and circuit boards my teammates designed.</p>
           <figure class="fig">
             <a data-group="battery" href="images/pack-assembly.png"><img loading="lazy" width="1920" height="1080" src="images/pack-assembly.png" alt="Battery management enclosure mounted above the main tractive battery container"></a>
             <figcaption>Battery management enclosure mounted above the main tractive container.</figcaption>
@@ -169,7 +137,7 @@
             The sheet-metal walls and dividers had to line up on the bench so the substacks
             would sit in the bays I had laid out in CAD. We held the dividers in a fixture
             during fit-up. Once the container was welded, we put the cover on and checked
-            how the mounting tabs sat against the chassis rails.
+            how the mounting tabs sat against the chassis rails. I dropped the container off at the anodizing shop after the fit check. We’re waiting for it to come back.
           </p>
           <div class="build-photos">
             <figure class="fig">
@@ -215,7 +183,7 @@
             The team evaluated whether passive heat rejection would be sufficient for the
             higher-capacity pack. Endurance-run thermal simulations predicted cell
             temperatures would remain below the 60 °C limit for the modeled operating
-            conditions, so passive cooling was selected over a powered air or liquid system. 
+            conditions, so passive cooling was selected over a powered air or liquid system.
           </p>
           <p class="caveat">
             The simulation covers the modeled endurance run. Physical validation is still planned.
@@ -260,6 +228,12 @@
           </div>
         </div>
 
+        <div class="sub-block assembly">
+          <h4>Assembly in the ULTEM enclosure</h4>
+          <p>After the PLA fit checks, I started assembling the hardware in the new ULTEM print. I’ve installed the enclosure connectors, mounted the boards alongside the divider and started routing the wiring.</p>
+
+        </div>
+
         <!-- Timeline -->
         <div class="sub-block">
           <h4>Build &amp; validation timeline</h4>
@@ -273,7 +247,7 @@
             <li class="timeline-item done">
               <span class="timeline-dot"></span>
               <div class="timeline-content"><h5>FEA-driven mounting-tab optimization</h5>
-                <p>286.7 g removed (62.1%) across four tabs; predicted safety factors of
+                <p>I removed 286.7 g (62.1%) across four tabs. The model predicted safety factors of
                    1.081 (front) and 1.072 (rear) under 40g / 20g load cases.</p>
               </div>
             </li>
@@ -304,17 +278,16 @@
                    component fit and cable routing.</p>
               </div>
             </li>
-            <li class="timeline-item future">
+            <li class="timeline-item done">
               <span class="timeline-dot"></span>
-              <div class="timeline-content"><h5>ULTEM enclosure production <span class="tl-tag future-tag">Planned</span></h5>
-                <p>Final ULTEM print pending clarification of an applicable Formula SAE rule.</p>
+              <div class="timeline-content"><h5>ULTEM enclosure printed</h5>
+                <p>I began installing the connectors, boards and switching hardware in the new print.</p>
               </div>
             </li>
             <li class="timeline-item future">
               <span class="timeline-dot"></span>
-              <div class="timeline-content"><h5>Assembly &amp; physical validation <span class="tl-tag future-tag">Planned</span></h5>
-                <p>Welded-assembly inspection, pack assembly, and full physical validation
-                   remain future activities.</p>
+              <div class="timeline-content"><h5>Container anodizing <span class="tl-tag">Pending</span></h5>
+                <p>The container is at the anodizing shop. Final pack assembly and physical validation are still ahead.</p>
               </div>
             </li>
           </ul>
@@ -323,18 +296,16 @@
       </div>
     </article>
     <article id="b11" class="infra" data-category="fsae" aria-labelledby="b11-title">
-      <div class="infra-body">
-        <div>
-          <p class="kicker">Penn Electric Racing <span>/</span> B11 workshop</p>
-          <h3 id="b11-title">Workshop IT infrastructure</h3>
+      <details class="infra-details">
+        <summary>
+          <span class="infra-name"><span class="kicker">Penn Electric Racing · B11</span><span id="b11-title">Workshop IT infrastructure</span></span>
+          <span class="archive"><strong>3.93 TB</strong><span>Searchable in Labyrinth</span></span>
+          <span class="archive"><strong>774,216</strong><span>Indexed file entries</span></span>
+        </summary>
+        <div class="infra-intro">
           <p>I restored access to years of shared engineering files. To find an old aero analysis or brake-test video, you still had to know where someone had saved it. I defined the requirements and tested two AI-assisted prototypes to make that archive searchable.</p>
+          <p>Ariadne’s December 2026 audit counts duplicate copies in both totals. Labyrinth searches a local index and leaves the original folders intact.</p>
         </div>
-        <div class="archive">
-          <strong>3.93 <span>TB</span></strong>
-          <h4>Searchable in Labyrinth</h4>
-          <p>The local prototype searches <b>774,216 file entries</b>, including duplicate copies counted in Ariadne’s December 2026 audit.</p>
-        </div>
-      </div>
       <ol class="route" aria-label="From the CAD bench to the engineering archive">
         <li><svg aria-hidden="true" class="ico screen"><use href="#screen"></use></svg><h4>Three CAD workstations</h4><p>I tested unattended access on all three PCs and reused graphics cards to upgrade two of them for CAD.</p></li>
         <li><svg aria-hidden="true" class="ico drive"><use href="#drive"></use></svg><h4>Shared storage</h4><p>I repurposed the shop router and verified access to the network-attached storage from each machine.</p></li>
@@ -378,19 +349,20 @@
           as possible next steps. I also explored local AI tools for archive discovery.</p>
       </details>
       </div>
+      </details>
     </article>
 
     <div class="projects-grid">
       <article class="project" data-category="research" data-gallery="images/actuator-fixture.mp4,images/actuator-fixture-2.jpg,images/actuator-fixture-3.jpg,images/actuator-fixture-4.jpg,images/actuator-fixture-5.jpg">
         <a class="cover" href="images/actuator-fixture-1.jpg" aria-label="View Twisted-string actuator gallery">
           <img loading="lazy" src="images/actuator-fixture-1.jpg" alt="Actuator and linkage in the fatigue fixture">
-          <span class="count">6 photos &amp; video</span>
+          <span class="count">5 photos + video</span>
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">ModLab</p>
           <h3>Twisted-string actuator</h3>
-          <p>I designed a fatigue fixture for a modular robot’s actuators. Adding bearings and making the geometry symmetric increased fatigue life from 10,000 to 50,000 cycles.</p>
+          <p>I designed a fatigue fixture and redesigned the actuator with bearings and symmetric geometry. Fatigue life rose from 10,000 to 50,000 cycles.</p>
           <p class="credit">Acknowledged in an IEEE ICRA 2027 submission.</p>
           <ul class="tags"><li>Fatigue testing</li><li>SolidWorks</li></ul>
         </div>
@@ -398,84 +370,84 @@
       <article class="project" data-category="design" data-gallery="images/stirling-engine-1.mp4,images/stirling-engine-3.jpg">
         <a class="cover" href="images/stirling-engine.jpg" aria-label="View Spider-Man Stirling engine gallery">
           <img loading="lazy" src="images/stirling-engine.jpg" alt="Machined Stirling engine with a web pattern on the flywheel">
-          <span class="count">3 photos &amp; video</span>
+          <span class="count">2 photos + video</span>
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">Machining</p>
           <h3>Spider-Man Stirling engine</h3>
-          <p>I machined the parts on manual mills and lathes and assembled a Stirling engine that ran at 500 rpm. The flywheel carries an engraved web pattern.</p>
-          
+          <p>I machined and assembled a Stirling engine that ran at 500 rpm, with an engraved web pattern on its flywheel.</p>
+
           <ul class="tags"><li>Manual machining</li><li>GD&amp;T</li></ul>
         </div>
       </article>
-      <article class="project" data-category="fsae" data-gallery="images/charge-box.jpg,images/charge-cart-1.jpg,images/charge-cart-2.jpg,images/jig-2.jpg,images/jig-3.jpg,images/jig-4.jpg,images/jig-5.jpg,images/instron-1.jpg">
-        <a class="cover" href="images/jig-1.jpg" aria-label="View Charge cart &amp; chassis jigs gallery">
-          <img loading="lazy" src="images/jig-1.jpg" alt="MDF fixture locating tabs on the tubular chassis">
+      <article class="project" data-category="fsae" data-gallery="images/charge-cart-1.jpg,images/charge-cart-2.jpg,images/jig-1.jpg,images/jig-2.jpg,images/jig-3.jpg,images/jig-4.jpg,images/jig-5.jpg,images/instron-1.jpg">
+        <a class="cover" href="images/charge-box.jpg" aria-label="View Charge cart &amp; chassis jigs gallery">
+          <img loading="lazy" src="images/charge-box.jpg" alt="Open charge cart showing the charger, wiring and emergency stop">
           <span class="count">9 photos</span>
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">Penn Electric Racing</p>
           <h3>Charge cart &amp; chassis jigs</h3>
-          <p>I built a charge box for an Elcon HV charger, suspension mounting tabs and 15 jigs for assembly and testing. I also helped run control-arm compression tests.</p>
-          
+          <p>I built a cart for an Elcon HV charger, suspension mounting tabs and 15 assembly jigs. I also helped run control-arm compression tests.</p>
+
           <ul class="tags"><li>Fabrication</li><li>DFM</li></ul>
         </div>
       </article>
       <article class="project" data-category="research">
         <a class="cover" href="images/vtt-docking.jpg" aria-label="View Robotic truss docking gallery">
           <img loading="lazy" src="images/vtt-docking.jpg" alt="CAD model of the docking mechanism with a curved rack and pinion">
-          
+
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">ModLab</p>
           <h3>Robotic truss docking</h3>
-          <p>I’m designing and prototyping a docking mechanism for the Variable Topology Truss, a robotic structure that can reconfigure itself.</p>
-          
+          <p>I’m prototyping a docking mechanism for the Variable Topology Truss. I connected the controller and geared motor on the bench to test the electrical setup before integrating the drive.</p>
+
           <ul class="tags"><li>SolidWorks</li><li>Prototyping</li></ul>
         </div>
       </article>
       <article class="project" data-category="design">
         <a class="cover" href="images/polaris-compass.jpeg" aria-label="View Polaris GPS compass gallery">
           <img loading="lazy" src="images/polaris-compass.jpeg" alt="Handheld compass with an LED matrix and distance display">
-          
+
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">Embedded systems</p>
           <h3>Polaris GPS compass</h3>
           <p>I combined an Arduino, GPS and an inertial sensor to point back to a saved waypoint. An LED matrix shows the direction and a separate display gives the distance.</p>
-          
+
           <ul class="tags"><li>Arduino</li><li>Embedded C++</li></ul>
         </div>
       </article>
       <article class="project" data-category="fsae">
         <a class="cover" href="images/vibration-table.png" aria-label="View Vibration test table gallery">
           <img loading="lazy" src="images/vibration-table.png" alt="CAD model of the test table with vertical guides and a drive wheel">
-          
+
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">Penn Electric Racing</p>
           <h3>Vibration test table</h3>
-          <p>I used linear bearings to constrain the motion of a test fixture. The new design has a theoretical excitation frequency 334% higher than the previous version.</p>
-          
+          <p>I used linear bearings to guide the table’s motion. Its theoretical excitation frequency is 334% higher than the previous design’s.</p>
+
           <ul class="tags"><li>FEA</li><li>Linear bearings</li></ul>
         </div>
       </article>
       <article class="project" data-category="design">
         <a class="cover" href="images/wind-tunnel.jpg" aria-label="View Measuring drag in a wind tunnel gallery">
           <img loading="lazy" src="images/wind-tunnel.jpg" alt="View down the wind tunnel toward the flow straightener">
-          
+
           <span class="zoom"><svg aria-hidden="true" class="ico expand"><use href="#expand"></use></svg></span>
         </a>
         <div class="project-copy">
           <p class="micro">PGSS at Carnegie Mellon</p>
           <h3>Measuring drag in a wind tunnel</h3>
           <p>We built a wind tunnel from office supplies to study how shape affects drag. I led the data analysis, compared our results with NASA reference values and examined the sources of error.</p>
-          
+
           <ul class="tags"><li>Aerodynamics</li><li>Data analysis</li></ul>
         </div>
       </article>
@@ -524,12 +496,20 @@
       </div>
       <div class="actions">
         <a class="pill" href="https://www.linkedin.com/in/grant-flores-dewilde-a471153b0/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true" class="ico external"><use href="#external"></use></svg></a>
-        <a class="pill" href="assets/Grant_Flores-DeWilde_Engineering_Portfolio.pdf" download>Portfolio PDF <svg aria-hidden="true" class="ico download"><use href="#download"></use></svg></a>
       </div>
     </div>
     <div class="endline"><span>&copy; <span id="year"></span> Grant Flores-DeWilde</span><a href="#top">Back to top <svg aria-hidden="true" class="ico up"><use href="#arrow"></use></svg></a></div>
   </div>
 </footer>
+<dialog id="project-gallery" aria-labelledby="project-gallery-title">
+  <div class="gallery-box">
+    <div class="gallery-header">
+      <h2 id="project-gallery-title">Project photos</h2>
+      <button class="circle gallery-close" aria-label="Close project gallery" autofocus><svg class="ico close" aria-hidden="true"><use href="#close"></use></svg></button>
+    </div>
+    <div class="gallery-grid" tabindex="0" role="region" aria-label="Project photos and videos"></div>
+  </div>
+</dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
   <div class="viewer">
     <div class="viewer-head">
