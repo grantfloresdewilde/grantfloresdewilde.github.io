@@ -93,7 +93,7 @@
     one('.prev', root).addEventListener('click', () => change(-1));
     one('.next', root).addEventListener('click', () => change(1));
     root.addEventListener('keydown', e => {
-      if (e.target instanceof HTMLVideoElement || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       change(e.key === 'ArrowRight' ? 1 : -1);
@@ -102,7 +102,7 @@
   function swipe(root, change) {
     let point = null;
     root.addEventListener('touchstart', e => {
-      point = e.touches.length === 1 && e.target.tagName !== 'VIDEO' ? e.touches[0] : null;
+      point = e.touches.length === 1 ? e.touches[0] : null;
     }, {passive:true});
     root.addEventListener('touchcancel', () => { point = null; });
     root.addEventListener('touchend', e => {
@@ -141,6 +141,51 @@
     'jig-5.jpg':'Bolted fixture around a tube junction.',
     'instron-1.jpg':'Suspension control-arm compression testing.'
   };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pausedForViewer = [];
+
+  function playClip(video) {
+    video.play().catch(() => {
+      // A browser may block autoplay. The clip itself remains a play button.
+    });
+  }
+
+  function startClips(root) {
+    for (const video of all('video', root)) {
+      if (video.autoplay) playClip(video);
+    }
+  }
+
+  function createClip(item) {
+    const video = document.createElement('video');
+    video.controls = false;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.disablePictureInPicture = true;
+    video.autoplay = !reducedMotion.matches;
+    video.preload = video.autoplay ? 'auto' : 'metadata';
+    video.src = item.src;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'clip';
+    toggle.append(video);
+    function updateLabel() {
+      const action = video.paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', action + ' video. ' + item.caption);
+    }
+    updateLabel();
+    video.addEventListener('play', updateLabel);
+    video.addEventListener('pause', updateLabel);
+    toggle.addEventListener('click', () => {
+      if (video.paused) playClip(video);
+      else video.pause();
+    });
+    return toggle;
+  }
+
   function emptyStage() {
     const video = one('video',stage);
     if (video) video.pause();
@@ -150,18 +195,15 @@
     current = (current + step + items.length) % items.length;
     const item = items[current];
     emptyStage();
-    const isVideo = item.src.endsWith('.mp4');
-    const media = document.createElement(isVideo ? 'video' : 'img');
-    if (isVideo) {
-      media.controls = true;
-      media.playsInline = true;
-      media.preload = 'metadata';
-      media.setAttribute('aria-label',item.caption);
+    if (item.src.endsWith('.mp4')) {
+      stage.append(createClip(item));
+      startClips(stage);
     } else {
-      media.alt = item.alt || item.caption;
+      const image = document.createElement('img');
+      image.alt = item.alt || item.caption;
+      image.src = item.src;
+      stage.append(image);
     }
-    media.src = item.src;
-    stage.append(media);
     one('#ordinal').textContent = items.length > 1 ? pad(current+1)+' / '+pad(items.length) : '';
     one('#caption').textContent = item.caption;
     one('.controls',dialog).hidden = items.length < 2;
@@ -188,6 +230,8 @@
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
     emptyStage();
+    if (mosaic.open) pausedForViewer.forEach(playClip);
+    pausedForViewer = [];
     if (opener) opener.focus({preventScroll:true});
   });
 
@@ -225,16 +269,7 @@
     grid.replaceChildren();
     for (const [index,item] of media.entries()) {
       if (item.src.endsWith('.mp4')) {
-        const video = document.createElement('video');
-        video.src = item.src;
-        video.controls = true;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        video.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-        video.setAttribute('aria-label',item.caption);
-        grid.append(video);
+        grid.append(createClip(item));
       } else {
         const zoom = document.createElement('button');
         zoom.type = 'button';
@@ -250,13 +285,15 @@
         img.alt = item.alt || item.caption;
         zoom.append(img);
         zoom.addEventListener('click', () => {
-          for (const clip of all('video',grid)) clip.pause();
+          pausedForViewer = all('video', grid).filter(video => !video.paused);
+          for (const video of pausedForViewer) video.pause();
           showGallery(zoom, name, media, index);
         });
         grid.append(zoom);
       }
     }
     mosaic.showModal();
+    startClips(grid);
     viewport.scrollTop = 0;
     if (startIndex > 0) {
       // Keep the selected case study photo in view without scrolling the page.

@@ -237,6 +237,14 @@ dialog::backdrop{background:#11111ae6}
   border-radius: 8px;
 }
 .gallery-grid video { background: #111; }
+.gallery-grid .clip, #stage .clip {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+#stage .clip:focus-visible { outline-offset: -3px; }
 #project-gallery :focus-visible { outline-color: #6948d8; outline-offset: -3px; }
 #project-gallery .gallery-scroll:focus-visible { outline: 0; }
 @media(hover:hover){
